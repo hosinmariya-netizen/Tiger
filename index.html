@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معاينة المنتج</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="preview">
+      <div class="stage" id="stage">
+        <p id="empty">اكتب مرجعًا لبدء المعاينة</p>
+        <img id="layer1" alt="الطبقة 1" hidden>
+        <img id="layer2" alt="الطبقة 2" hidden>
+        <img id="layer3" alt="الطبقة 3" hidden>
+      </div>
+
+      <form id="searchForm" class="search">
+        <input id="codeInput" placeholder="المرجع، مثل A01" autocomplete="off" aria-label="المرجع">
+        <button>تطبيق</button>
+        <button type="button" id="resetBtn" class="secondary">مسح</button>
+      </form>
+      <p id="message" role="status"></p>
+
+      <dl class="prices">
+        <div class="l1"><dt>الطبقة 1 <small id="code1"></small></dt><dd id="price1">0</dd></div>
+        <div class="l2"><dt>الطبقة 2 <small id="code2"></small></dt><dd id="price2">0</dd></div>
+        <div class="l3"><dt>الطبقة 3 <small id="code3"></small></dt><dd id="price3">0</dd></div>
+        <div class="total"><dt>المجموع</dt><dd id="total">0</dd></div>
+      </dl>
+    </section>
+
+    <aside class="refs">
+      <figure><img id="ref1" alt="اللوحة المرجعية 1"><figcaption>اللوحة المرجعية 1</figcaption></figure>
+      <figure><img id="ref2" alt="اللوحة المرجعية 2"><figcaption>اللوحة المرجعية 2</figcaption></figure>
+    </aside>
+  </main>
+
+  <dialog id="adminModal">
+    <h2>إدارة الأسعار</h2>
+    <form id="adminForm">
+      <label>المرجع <input id="adminCode" required></label>
+      <label>السعر <input id="adminPrice" type="number" min="0" step="any"></label>
+      <label>الطبقة
+        <select id="adminLayer">
+          <option value="layer1">الطبقة 1</option>
+          <option value="layer2">الطبقة 2</option>
+          <option value="layer3">الطبقة 3</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button value="upsert">حفظ / إضافة</button>
+        <button value="delete" class="danger">حذف</button>
+        <button type="button" id="closeAdmin" class="secondary">إغلاق</button>
+      </div>
+      <p id="adminMessage" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
