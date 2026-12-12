@@ -1,5 +1,5 @@
 // ===== عدّل هذه القيم فقط =====
-const SCRIPT_URL = "https://script.google.com/macros/s/PUT_YOUR_ID/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwww9M-rOtocthavJhHmbHf1YjhHZGlDs5Jb84ObrHrWvRR0WFRjNU-ZQucpv5ITzCZ/exec";
 const IMAGES_URL = "https://raw.githubusercontent.com/USER/REPO/main/images/";
 const IMAGE_EXT = ".png";
 const REF_IMAGES = ["ref1.png", "ref2.png"];
